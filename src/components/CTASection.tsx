@@ -1,13 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { WHATSAPP_URL } from "./WhatsAppButton";
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 12 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.5, ease: [0.2, 0, 0, 1] },
-};
+import { fadeInUp, staggerDelay } from "@/lib/animations";
 
 const CTASection = () => {
   return (
@@ -23,18 +17,11 @@ const CTASection = () => {
           Pronto para <span className="text-gradient">automatizar</span> seu negócio?
         </motion.h2>
 
-        <motion.p
-          {...fadeInUp}
-          transition={{ ...fadeInUp.transition, delay: 0.1 }}
-          className="text-lg text-muted-foreground max-w-xl mx-auto mb-10"
-        >
+        <motion.p {...fadeInUp} transition={staggerDelay(1, 0.1)} className="text-lg text-muted-foreground max-w-xl mx-auto mb-10">
           Converse com um especialista e descubra como agentes de IA podem transformar a sua operação.
         </motion.p>
 
-        <motion.div
-          {...fadeInUp}
-          transition={{ ...fadeInUp.transition, delay: 0.2 }}
-        >
+        <motion.div {...fadeInUp} transition={staggerDelay(2, 0.1)}>
           <a
             href={WHATSAPP_URL}
             target="_blank"

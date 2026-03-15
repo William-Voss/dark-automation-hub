@@ -1,18 +1,11 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Zap } from "lucide-react";
 import { WHATSAPP_URL } from "./WhatsAppButton";
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 12 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.5, ease: [0.2, 0, 0, 1] },
-};
+import { fadeInUp, staggerDelay } from "@/lib/animations";
 
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background effects */}
       <div className="absolute inset-0 grid-bg opacity-40" />
       <div className="absolute inset-0 hero-glow" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-primary/5 blur-[120px]" />
@@ -25,7 +18,7 @@ const HeroSection = () => {
 
         <motion.h1
           {...fadeInUp}
-          transition={{ ...fadeInUp.transition, delay: 0.1 }}
+          transition={staggerDelay(1, 0.1)}
           className="font-display text-4xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-[-0.04em] max-w-4xl mx-auto mb-6"
         >
           Sua empresa não precisa de mais funcionários.{" "}
@@ -34,16 +27,13 @@ const HeroSection = () => {
 
         <motion.p
           {...fadeInUp}
-          transition={{ ...fadeInUp.transition, delay: 0.2 }}
+          transition={staggerDelay(2, 0.1)}
           className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
         >
           Automatize processos repetitivos com Agentes de IA e foque no que realmente escala o seu negócio.
         </motion.p>
 
-        <motion.div
-          {...fadeInUp}
-          transition={{ ...fadeInUp.transition, delay: 0.3 }}
-        >
+        <motion.div {...fadeInUp} transition={staggerDelay(3, 0.1)}>
           <a
             href={WHATSAPP_URL}
             target="_blank"
@@ -55,12 +45,7 @@ const HeroSection = () => {
           </a>
         </motion.div>
 
-        {/* Stats */}
-        <motion.div
-          {...fadeInUp}
-          transition={{ ...fadeInUp.transition, delay: 0.4 }}
-          className="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto"
-        >
+        <motion.div {...fadeInUp} transition={staggerDelay(4, 0.1)} className="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto">
           {[
             { value: "10x", label: "Mais produtividade" },
             { value: "24/7", label: "Operação contínua" },

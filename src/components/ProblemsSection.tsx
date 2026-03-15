@@ -1,12 +1,6 @@
 import { motion } from "framer-motion";
 import { Clock, AlertTriangle, Users, TrendingDown } from "lucide-react";
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 12 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.5, ease: [0.2, 0, 0, 1] },
-};
+import { fadeInUp, staggerDelay } from "@/lib/animations";
 
 const problems = [
   { icon: Clock, title: "Processos Manuais", desc: "Horas perdidas com tarefas que poderiam ser automatizadas em segundos." },
@@ -31,12 +25,7 @@ const ProblemsSection = () => {
 
         <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {problems.map((p, i) => (
-            <motion.div
-              key={p.title}
-              {...fadeInUp}
-              transition={{ ...fadeInUp.transition, delay: i * 0.1 }}
-              className="glass-card-hover flex gap-4"
-            >
+            <motion.div key={p.title} {...fadeInUp} transition={staggerDelay(i)} className="glass-card-hover flex gap-4">
               <div className="flex-shrink-0 h-10 w-10 rounded-lg bg-destructive/10 flex items-center justify-center">
                 <p.icon className="h-5 w-5 text-destructive" strokeWidth={1.5} />
               </div>

@@ -1,12 +1,6 @@
 import { motion } from "framer-motion";
 import { Search, Cpu, Rocket } from "lucide-react";
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 12 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.5, ease: [0.2, 0, 0, 1] },
-};
+import { fadeInUp, staggerDelay } from "@/lib/animations";
 
 const steps = [
   { icon: Search, num: "01", title: "Diagnóstico", desc: "Analisamos seus processos e identificamos as maiores oportunidades de automação." },
@@ -27,12 +21,7 @@ const HowItWorksSection = () => {
 
         <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
           {steps.map((s, i) => (
-            <motion.div
-              key={s.num}
-              {...fadeInUp}
-              transition={{ ...fadeInUp.transition, delay: i * 0.15 }}
-              className="text-center relative"
-            >
+            <motion.div key={s.num} {...fadeInUp} transition={staggerDelay(i, 0.15)} className="text-center relative">
               <div className="mx-auto mb-6 h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center relative">
                 <s.icon className="h-7 w-7 text-primary" strokeWidth={1.5} />
                 <span className="absolute -top-2 -right-2 font-display text-xs font-bold bg-primary text-primary-foreground rounded-full h-6 w-6 flex items-center justify-center">

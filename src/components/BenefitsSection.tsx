@@ -1,12 +1,6 @@
 import { motion } from "framer-motion";
 import { DollarSign, Rocket, Clock, ShieldCheck, TrendingUp } from "lucide-react";
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 12 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.5, ease: [0.2, 0, 0, 1] },
-};
+import { fadeInUp, staggerDelay } from "@/lib/animations";
 
 const benefits = [
   { icon: DollarSign, title: "Redução de Custos", desc: "Elimine gastos com tarefas operacionais repetitivas." },
@@ -29,12 +23,7 @@ const BenefitsSection = () => {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
           {benefits.map((b, i) => (
-            <motion.div
-              key={b.title}
-              {...fadeInUp}
-              transition={{ ...fadeInUp.transition, delay: i * 0.08 }}
-              className="glass-card-hover text-center"
-            >
+            <motion.div key={b.title} {...fadeInUp} transition={staggerDelay(i)} className="glass-card-hover text-center">
               <div className="mx-auto mb-4 h-11 w-11 rounded-lg bg-accent/10 flex items-center justify-center">
                 <b.icon className="h-5 w-5 text-accent" strokeWidth={1.5} />
               </div>

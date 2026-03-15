@@ -1,12 +1,6 @@
 import { motion } from "framer-motion";
 import { Bot, Workflow, Link, Headphones, Settings } from "lucide-react";
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 12 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.5, ease: [0.2, 0, 0, 1] },
-};
+import { fadeInUp, staggerDelay } from "@/lib/animations";
 
 const solutions = [
   { icon: Bot, title: "Agentes de IA", desc: "Assistentes inteligentes que executam tarefas complexas de forma autônoma." },
@@ -33,12 +27,7 @@ const SolutionSection = () => {
 
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {solutions.map((s, i) => (
-            <motion.div
-              key={s.title}
-              {...fadeInUp}
-              transition={{ ...fadeInUp.transition, delay: i * 0.08 }}
-              className="glass-card-hover text-center"
-            >
+            <motion.div key={s.title} {...fadeInUp} transition={staggerDelay(i)} className="glass-card-hover text-center">
               <div className="mx-auto mb-4 h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center">
                 <s.icon className="h-6 w-6 text-primary" strokeWidth={1.5} />
               </div>
