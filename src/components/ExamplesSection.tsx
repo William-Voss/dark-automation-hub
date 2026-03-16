@@ -12,9 +12,9 @@ const examples = [
 
 const ExamplesSection = () => {
   return (
-    <section className="section-padding relative">
-      <div className="absolute inset-0 grid-bg opacity-20" />
-      <div className="container mx-auto relative">
+    <section className="snap-section section-padding relative">
+      <div className="absolute inset-0 hero-glow opacity-40" />
+      <div className="container mx-auto relative z-10">
         <motion.div {...fadeInUp} className="text-center mb-16">
           <span className="text-sm text-primary font-medium uppercase tracking-wider">Exemplos</span>
           <h2 className="font-display text-3xl md:text-4xl font-bold mt-3 mb-4">
@@ -28,7 +28,7 @@ const ExamplesSection = () => {
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {examples.map((e, i) => (
             <motion.div key={e.title} {...fadeInUp} transition={staggerDelay(i)} className="glass-card-hover group">
-              <e.icon className="h-8 w-8 text-primary mb-4 transition-transform duration-300 group-hover:scale-110" strokeWidth={1.5} />
+              <e.icon className="h-8 w-8 text-primary mb-4 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_12px_hsla(263,70%,50%,0.5)]" strokeWidth={1.5} />
               <h3 className="font-display font-semibold mb-2">{e.title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{e.desc}</p>
             </motion.div>

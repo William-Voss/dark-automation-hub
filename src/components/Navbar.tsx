@@ -26,7 +26,7 @@ const Navbar = () => {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.2, 0, 0, 1] }}
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled ? "bg-background/80 backdrop-blur-lg border-b border-primary/10" : ""
+        scrolled ? "bg-background/80 backdrop-blur-xl border-b border-primary/10" : ""
       }`}
     >
       <div className="container mx-auto flex items-center justify-between py-4 px-4 md:px-8">
@@ -41,7 +41,7 @@ const Navbar = () => {
             <a
               key={l.href}
               href={l.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-px after:bg-primary after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100"
             >
               {l.label}
             </a>
@@ -63,7 +63,7 @@ const Navbar = () => {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden bg-background/95 backdrop-blur-lg border-b border-primary/10 px-4 pb-6"
+          className="md:hidden bg-background/95 backdrop-blur-xl border-b border-primary/10 px-4 pb-6"
         >
           {navLinks.map((l) => (
             <a

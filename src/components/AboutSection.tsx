@@ -4,9 +4,9 @@ import { fadeInUp } from "@/lib/animations";
 
 const AboutSection = () => {
   return (
-    <section className="section-padding">
+    <section className="snap-section section-padding flex items-center">
       <div className="container mx-auto max-w-3xl">
-        <motion.div {...fadeInUp} className="glass-card text-center">
+        <motion.div {...fadeInUp} className="glass-card text-center neon-border">
           <div className="mx-auto mb-6 h-14 w-14 rounded-2xl bg-primary/10 flex items-center justify-center">
             <Brain className="h-7 w-7 text-primary" strokeWidth={1.5} />
           </div>
