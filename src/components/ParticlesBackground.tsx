@@ -1,11 +1,15 @@
-import { useCallback, useMemo } from "react";
-import Particles from "@tsparticles/react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
-import type { Engine, ISourceOptions } from "@tsparticles/engine";
+import type { ISourceOptions } from "@tsparticles/engine";
 
 const ParticlesBackground = () => {
-  const particlesInit = useCallback(async (engine: Engine) => {
-    await loadSlim(engine);
+  const [init, setInit] = useState(false);
+
+  useEffect(() => {
+    initParticlesEngine(async (engine) => {
+      await loadSlim(engine);
+    }).then(() => setInit(true));
   }, []);
 
   const options: ISourceOptions = useMemo(
@@ -45,11 +49,12 @@ const ParticlesBackground = () => {
     []
   );
 
+  if (!init) return null;
+
   return (
     <Particles
       id="tsparticles"
-      className="absolute inset-0 z-0"
-      init={particlesInit}
+      className="!fixed inset-0 z-0"
       options={options}
     />
   );
