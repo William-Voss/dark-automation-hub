@@ -3,7 +3,7 @@ import { useWhatsAppForm } from "@/contexts/WhatsAppFormContext";
 const Footer = () => {
   const { openWhatsAppForm } = useWhatsAppForm();
   return (
-    <footer className="border-t border-primary/10 py-12 px-4 md:px-8">
+    <footer className="border-t border-primary/10 py-12 px-4 md:px-8 relative">
       <div className="container mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
@@ -25,7 +25,7 @@ const Footer = () => {
           <button
             type="button"
             onClick={openWhatsAppForm}
-            className="rounded-lg bg-primary/10 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/20 transition-colors"
+            className="rounded-lg bg-primary/10 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/20 transition-all duration-300 hover:shadow-[0_0_20px_hsla(263,70%,50%,0.15)]"
           >
             Falar no WhatsApp
           </button>

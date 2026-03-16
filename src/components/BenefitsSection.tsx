@@ -12,8 +12,9 @@ const benefits = [
 
 const BenefitsSection = () => {
   return (
-    <section id="beneficios" className="section-padding">
-      <div className="container mx-auto">
+    <section id="beneficios" className="snap-section section-padding relative">
+      <div className="absolute inset-0 grid-bg opacity-15" />
+      <div className="container mx-auto relative z-10">
         <motion.div {...fadeInUp} className="text-center mb-16">
           <span className="text-sm text-primary font-medium uppercase tracking-wider">Benefícios</span>
           <h2 className="font-display text-3xl md:text-4xl font-bold mt-3 mb-4">
@@ -23,9 +24,9 @@ const BenefitsSection = () => {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
           {benefits.map((b, i) => (
-            <motion.div key={b.title} {...fadeInUp} transition={staggerDelay(i)} className="glass-card-hover text-center">
-              <div className="mx-auto mb-4 h-11 w-11 rounded-lg bg-accent/10 flex items-center justify-center">
-                <b.icon className="h-5 w-5 text-accent" strokeWidth={1.5} />
+            <motion.div key={b.title} {...fadeInUp} transition={staggerDelay(i)} className="glass-card-hover text-center group">
+              <div className="mx-auto mb-4 h-11 w-11 rounded-lg bg-accent/10 flex items-center justify-center transition-all duration-500 group-hover:shadow-[0_0_25px_hsla(187,100%,42%,0.25)]">
+                <b.icon className="h-5 w-5 text-accent transition-transform duration-300 group-hover:scale-110" strokeWidth={1.5} />
               </div>
               <h3 className="font-display font-semibold text-sm mb-1">{b.title}</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">{b.desc}</p>

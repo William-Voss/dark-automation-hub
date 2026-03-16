@@ -29,7 +29,7 @@ const FAQSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="section-padding">
+    <section id="faq" className="snap-section section-padding flex items-center">
       <div className="container mx-auto max-w-2xl">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -50,11 +50,11 @@ const FAQSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, ease: [0.2, 0, 0, 1], delay: i * 0.05 }}
-              className="glass-card !p-0 overflow-hidden"
+              className="glass-card !p-0 overflow-hidden neon-border"
             >
               <button
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                className="w-full flex items-center justify-between p-5 text-left"
+                className="w-full flex items-center justify-between p-5 text-left transition-colors duration-300 hover:bg-primary/5"
               >
                 <span className="font-display font-semibold text-sm md:text-base pr-4">{faq.q}</span>
                 <ChevronDown

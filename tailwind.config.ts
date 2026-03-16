@@ -51,6 +51,14 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        violet: {
+          DEFAULT: "hsl(var(--violet))",
+          light: "hsl(var(--violet-light))",
+        },
+        neon: {
+          blue: "hsl(var(--neon-blue))",
+          cyan: "hsl(var(--cyan))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -77,8 +85,8 @@ export default {
           to: { height: "0", opacity: "0" },
         },
         "pulse-glow": {
-          "0%, 100%": { transform: "scale(1)", boxShadow: "0 0 20px hsla(217, 91%, 60%, 0.3)" },
-          "50%": { transform: "scale(1.02)", boxShadow: "0 0 40px hsla(217, 91%, 60%, 0.5)" },
+          "0%, 100%": { boxShadow: "0 0 20px hsla(263, 70%, 50%, 0.3)" },
+          "50%": { boxShadow: "0 0 40px hsla(263, 70%, 50%, 0.6)" },
         },
         "float": {
           "0%, 100%": { transform: "translateY(0)" },

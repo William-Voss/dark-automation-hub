@@ -11,8 +11,9 @@ const problems = [
 
 const ProblemsSection = () => {
   return (
-    <section id="problemas" className="section-padding relative">
-      <div className="container mx-auto">
+    <section id="problemas" className="snap-section section-padding relative">
+      <div className="absolute inset-0 grid-bg opacity-20" />
+      <div className="container mx-auto relative z-10">
         <motion.div {...fadeInUp} className="text-center mb-16">
           <span className="text-sm text-primary font-medium uppercase tracking-wider">O Problema</span>
           <h2 className="font-display text-3xl md:text-4xl font-bold mt-3 mb-4">
@@ -25,8 +26,8 @@ const ProblemsSection = () => {
 
         <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {problems.map((p, i) => (
-            <motion.div key={p.title} {...fadeInUp} transition={staggerDelay(i)} className="glass-card-hover flex gap-4">
-              <div className="flex-shrink-0 h-10 w-10 rounded-lg bg-destructive/10 flex items-center justify-center">
+            <motion.div key={p.title} {...fadeInUp} transition={staggerDelay(i)} className="glass-card-hover flex gap-4 group">
+              <div className="flex-shrink-0 h-10 w-10 rounded-lg bg-destructive/10 flex items-center justify-center transition-all duration-500 group-hover:shadow-[0_0_20px_hsla(0,84%,60%,0.2)]">
                 <p.icon className="h-5 w-5 text-destructive" strokeWidth={1.5} />
               </div>
               <div>

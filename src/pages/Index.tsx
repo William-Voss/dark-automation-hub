@@ -11,26 +11,29 @@ import AboutSection from "@/components/AboutSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import ParticlesBackground from "@/components/ParticlesBackground";
 
 const Index = () => {
   return (
     <WhatsAppFormProvider>
-    <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
-      <main>
-        <HeroSection />
-        <ProblemsSection />
-        <SolutionSection />
-        <BenefitsSection />
-        <ExamplesSection />
-        <HowItWorksSection />
-        <CTASection />
-        <AboutSection />
-        <FAQSection />
-      </main>
-      <Footer />
-      <WhatsAppButton />
-    </div>
+      <div className="relative min-h-screen bg-background text-foreground">
+        {/* Global particles */}
+        <ParticlesBackground />
+        <Navbar />
+        <main className="snap-container">
+          <HeroSection />
+          <ProblemsSection />
+          <SolutionSection />
+          <BenefitsSection />
+          <ExamplesSection />
+          <HowItWorksSection />
+          <CTASection />
+          <AboutSection />
+          <FAQSection />
+          <Footer />
+        </main>
+        <WhatsAppButton />
+      </div>
     </WhatsAppFormProvider>
   );
 };

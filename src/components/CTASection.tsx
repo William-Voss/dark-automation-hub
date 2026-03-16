@@ -6,11 +6,13 @@ import { fadeInUp, staggerDelay } from "@/lib/animations";
 const CTASection = () => {
   const { openWhatsAppForm } = useWhatsAppForm();
   return (
-    <section className="section-padding relative overflow-hidden">
+    <section className="snap-section section-padding relative overflow-hidden flex items-center">
       <div className="absolute inset-0 hero-glow" />
-      <div className="absolute inset-0 grid-bg opacity-30" />
+      <div className="absolute inset-0 grid-bg opacity-20" />
+      {/* Large glow orb */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-primary/8 blur-[120px]" />
 
-      <div className="container mx-auto relative text-center">
+      <div className="container mx-auto relative z-10 text-center">
         <motion.h2
           {...fadeInUp}
           className="font-display text-3xl md:text-5xl font-extrabold tracking-[-0.04em] max-w-3xl mx-auto mb-6"
@@ -23,11 +25,7 @@ const CTASection = () => {
         </motion.p>
 
         <motion.div {...fadeInUp} transition={staggerDelay(2, 0.1)}>
-          <button
-            type="button"
-            onClick={openWhatsAppForm}
-            className="inline-flex items-center gap-3 rounded-lg bg-primary px-10 py-5 text-lg font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90 hover:scale-[1.02] shadow-[0_0_40px_hsla(217,91%,60%,0.35)] animate-pulse-glow"
-          >
+          <button type="button" onClick={openWhatsAppForm} className="btn-neon animate-pulse-glow">
             Falar com Especialista no WhatsApp
             <ArrowRight className="h-5 w-5" strokeWidth={1.5} />
           </button>
