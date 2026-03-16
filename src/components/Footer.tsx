@@ -1,6 +1,7 @@
-import { WHATSAPP_URL } from "./WhatsAppButton";
+import { useWhatsAppForm } from "@/contexts/WhatsAppFormContext";
 
 const Footer = () => {
+  const { openWhatsAppForm } = useWhatsAppForm();
   return (
     <footer className="border-t border-primary/10 py-12 px-4 md:px-8">
       <div className="container mx-auto">
@@ -21,14 +22,13 @@ const Footer = () => {
             <a href="#faq" className="hover:text-foreground transition-colors">FAQ</a>
           </div>
 
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={openWhatsAppForm}
             className="rounded-lg bg-primary/10 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary/20 transition-colors"
           >
             Falar no WhatsApp
-          </a>
+          </button>
         </div>
 
         <div className="mt-8 pt-8 border-t border-primary/5 text-center text-xs text-muted-foreground">

@@ -1,3 +1,4 @@
+import { WhatsAppFormProvider } from "@/contexts/WhatsAppFormContext";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ProblemsSection from "@/components/ProblemsSection";
@@ -13,6 +14,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 
 const Index = () => {
   return (
+    <WhatsAppFormProvider>
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       <main>
@@ -29,6 +31,7 @@ const Index = () => {
       <Footer />
       <WhatsAppButton />
     </div>
+    </WhatsAppFormProvider>
   );
 };
 

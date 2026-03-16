@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { WHATSAPP_URL } from "./WhatsAppButton";
+import { useWhatsAppForm } from "@/contexts/WhatsAppFormContext";
 import { fadeInUp, staggerDelay } from "@/lib/animations";
 
 const CTASection = () => {
+  const { openWhatsAppForm } = useWhatsAppForm();
   return (
     <section className="section-padding relative overflow-hidden">
       <div className="absolute inset-0 hero-glow" />
@@ -22,15 +23,14 @@ const CTASection = () => {
         </motion.p>
 
         <motion.div {...fadeInUp} transition={staggerDelay(2, 0.1)}>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={openWhatsAppForm}
             className="inline-flex items-center gap-3 rounded-lg bg-primary px-10 py-5 text-lg font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90 hover:scale-[1.02] shadow-[0_0_40px_hsla(217,91%,60%,0.35)] animate-pulse-glow"
           >
             Falar com Especialista no WhatsApp
             <ArrowRight className="h-5 w-5" strokeWidth={1.5} />
-          </a>
+          </button>
         </motion.div>
       </div>
     </section>
