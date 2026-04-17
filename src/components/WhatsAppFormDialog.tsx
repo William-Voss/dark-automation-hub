@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-const WEBHOOK_URL = "https://primary-production-02bf.up.railway.app/webhook/formulario_site";
+const WEBHOOK_URL = "https://teste-n8n.jfdurj.easypanel.host/webhook/formulario_site";
 
 /** Formata telefone: (XX) XXXX-XXXX (fixo) ou (XX) XXXXX-XXXX (celular com 9) */
 function formatPhone(value: string): string {
